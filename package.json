@@ -1,0 +1,1 @@
+{"author":"Barot Yaksh","description":"StudyAI — academic intelligence platform: planner, flashcards, quizzes, Pomodoro timer and notes summarizer.","engines":{"node":">=18"},"main":"server.js","name":"studyai","private":true,"scripts":{"start":"node server.js"},"version":"1.0.0"}
