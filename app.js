@@ -92,8 +92,9 @@ function renderPlanner() {
   $('#subject-progress').innerHTML = subjects.length ? subjects.map(s => {
     const st = tasks.filter(t => t.subject === s), sd = st.filter(t => t.done).length;
     const p = Math.round(sd / st.length * 100);
-    return '<div class="subject-progress-row"><span class="name">' + esc(s) + '</span><div class="bar"><span style="width:' + p + '%"></span></div><span class="pct">' + sd + '/' + st.length + '</span></div>';
+    return '<div class="subject-progress-row"><span class="name">' + esc(s) + '</span><div class="bar"><span data-w="' + p + '"></span></div><span class="pct">' + sd + '/' + st.length + '</span></div>';
   }).join('') : '';
+  $$('#subject-progress .bar span[data-w]').forEach(el => { el.style.width = el.dataset.w + '%'; });
   const visible = tasks.filter(t => taskFilter === 'all' || (taskFilter === 'done') === t.done)
     .sort((a, b) => (a.done - b.done) || ((a.due || '9999') < (b.due || '9999') ? -1 : 1));
   $('#task-list').innerHTML = visible.length ? visible.map(t =>
@@ -140,7 +141,7 @@ function renderFlashcards(resetStudy) {
   const deck = currentDeck();
   if (deck) selectedDeckId = deck.id;
   $('#deck-list').innerHTML = decks.length ? decks.map(d =>
-    '<div class="deck-row' + (deck && d.id === deck.id ? ' selected' : '') + '"><button class="grow" data-deck="' + d.id + '" style="background:none;border:0;text-align:left;padding:0"><strong>' + esc(d.name) + '</strong><br><small>' + d.cards.length + ' card' + (d.cards.length === 1 ? '' : 's') + '</small></button>' +
+    '<div class="deck-row' + (deck && d.id === deck.id ? ' selected' : '') + '"><button class="grow deck-open" data-deck="' + d.id + '"><strong>' + esc(d.name) + '</strong><br><small>' + d.cards.length + ' card' + (d.cards.length === 1 ? '' : 's') + '</small></button>' +
     '<button class="icon-btn" data-del-deck="' + d.id + '" title="Delete deck" aria-label="Delete deck">✕</button></div>').join('')
     : '<div class="empty"><strong>No decks yet</strong><p>Create your first deck above, or load the sample deck to see how revision works.</p></div>';
   $('#card-deck').innerHTML = decks.length ? decks.map(d => '<option value="' + d.id + '"' + (deck && d.id === deck.id ? ' selected' : '') + '>' + esc(d.name) + '</option>').join('')
@@ -302,7 +303,7 @@ function renderQuizQuestion() {
   const q = quizRun.order[quizRun.index], n = quizRun.order.length, picked = quizRun.answers[quizRun.index];
   $('#quiz-runner').innerHTML =
     '<div class="card-head wrap"><h2>Question ' + (quizRun.index + 1) + ' of ' + n + '</h2><span class="pill">' + quizRun.answers.filter(a => a !== null).length + ' answered</span></div>' +
-    '<div class="bar big" style="margin-bottom:1rem"><span style="width:' + Math.round((quizRun.index + 1) / n * 100) + '%"></span></div>' +
+    '<div class="bar big quiz-progress"><span data-w="' + Math.round((quizRun.index + 1) / n * 100) + '"></span></div>' +
     '<p class="quiz-question">' + esc(q.text) + '</p>' +
     q.options.map((o, i) => '<button type="button" class="quiz-option' + (picked === i ? ' selected' : '') + '" data-opt="' + i + '"><span class="letter">' + 'ABCD'[i] + '</span><span>' + esc(o) + '</span></button>').join('') +
     '<div class="btn-row"><button class="btn ghost" id="quiz-prev" type="button"' + (quizRun.index === 0 ? ' disabled' : '') + '>← Previous</button>' +
@@ -310,6 +311,7 @@ function renderQuizQuestion() {
       : '<button class="btn primary" id="quiz-submit" type="button">Submit quiz</button>') +
     '<button class="btn danger-ghost" id="quiz-quit" type="button">Quit</button></div>' +
     '<p class="hint" id="quiz-hint"></p>';
+  $$('#quiz-runner .bar span[data-w]').forEach(el => { el.style.width = el.dataset.w + '%'; });
   $$('#quiz-runner [data-opt]').forEach(b => b.addEventListener('click', () => { quizRun.answers[quizRun.index] = Number(b.dataset.opt); renderQuizQuestion(); }));
   const prev = $('#quiz-prev'); if (prev) prev.addEventListener('click', () => { quizRun.index--; renderQuizQuestion(); });
   const next = $('#quiz-next'); if (next) next.addEventListener('click', () => {
@@ -466,7 +468,7 @@ $('#summarize-btn').addEventListener('click', () => {
   lastSummary = result.summary;
   const words = wordsOf(text).length, sumWords = wordsOf(result.summary).length;
   $('#summary-output').innerHTML = '<p class="summary-text">' + esc(result.summary) + '</p>' +
-    '<p class="muted" style="margin-top:.8rem">' + result.picked + ' key sentences from ' + result.total + ' · ' + words + ' words → ' + sumWords +
+    '<p class="muted summary-meta">' + result.picked + ' key sentences from ' + result.total + ' · ' + words + ' words → ' + sumWords +
     ' words (' + Math.round((1 - sumWords / words) * 100) + '% shorter) · original read time ~' + Math.max(1, Math.round(words / 200)) + ' min</p>';
   $('#key-terms').innerHTML = result.terms.length
     ? '<div class="term-chips">' + result.terms.map(([w, n]) => '<span class="term-chip">' + esc(w) + ' <small>×' + n + '</small></span>').join('') + '</div>'
