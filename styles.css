@@ -200,3 +200,8 @@ input[type=checkbox].task-check{width:19px;height:19px;flex:0 0 19px;accent-colo
 .deck-open{background:none;border:0;text-align:left;padding:0}
 .quiz-progress{margin-bottom:1rem}
 .summary-meta{margin-top:.8rem}
+
+/* Footer policy links: muted, matching footer text. */
+.footer p{margin:.3rem 0}
+.footer .footer-links a{color:var(--muted);text-decoration:none}
+.footer .footer-links a:hover{color:var(--accent-dark);text-decoration:underline;text-underline-offset:3px}
