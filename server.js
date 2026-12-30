@@ -15,6 +15,7 @@ const MIME = {
   '.jpeg': 'image/jpeg',
   '.ico': 'image/x-icon',
   '.txt': 'text/plain; charset=utf-8',
+  '.xml': 'application/xml; charset=utf-8',
   '.md': 'text/markdown; charset=utf-8'
 };
 
@@ -46,6 +47,8 @@ const server = http.createServer((req, res) => {
     return res.end(JSON.stringify({ ok: true }));
   }
   if (urlPath === '/') urlPath = '/index.html';
+  if (urlPath === '/privacy') urlPath = '/privacy.html';
+  if (urlPath === '/terms') urlPath = '/terms.html';
 
   const filePath = path.normalize(path.join(ROOT, urlPath));
   if (!filePath.startsWith(ROOT + path.sep) && filePath !== ROOT) {

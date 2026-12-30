@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<rect width="1200" height="630" fill="#4f46e5"/>
+<rect x="72" y="72" width="1056" height="486" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="2"/>
+<text x="110" y="300" font-family="Inter, Arial, sans-serif" font-size="72" font-weight="700" fill="#ffffff">StudyAI</text>
+<text x="112" y="368" font-family="Inter, Arial, sans-serif" font-size="34" fill="#ffffff" fill-opacity="0.88">Planner · Flashcards · Quizzes · Focus timer</text>
+<text x="112" y="486" font-family="Inter, Arial, sans-serif" font-size="28" fill="#ffffff" fill-opacity="0.75">Built by Barot Yaksh</text>
+</svg>
